@@ -2,9 +2,9 @@ rules:
 - id: CA5362
   languages: [csharp]
   severity: WARNING
-  metadata: 
+  metadata:
     cwe: 'CWE-502: Deserialization of Untrusted Data'
-    references: 
+    references:
       - https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca5362
     category: security
   message: |
@@ -14,17 +14,27 @@ rules:
     - pattern-inside: |
         using System;
         ...
-        [Serializable()]
-        ...
     - pattern: |
+        [Serializable()]
         class $C
         {
-            ...
+          ...
         }
     - pattern-not: |
+        [Serializable()]
         class $C
         {
-            [NonSerialized]
-            ...
-        }     
-          
+          ...
+          [NonSerialized]
+          $T $P { get; set; }
+          ...
+        }
+    - pattern-not: |
+        [Serializable()]
+        class $C
+        {
+          ...
+          [NonSerialized]
+          $T $F;
+          ...
+        }

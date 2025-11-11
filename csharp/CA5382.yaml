@@ -28,7 +28,7 @@ rules:
           
   message: Use secure cookies in ASP.NET Core
   metadata:
-    cwe: 'CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute'
+    cwe: 'CWE-614: Sensitive Cookie in HTTPS Session Without "Secure" Attribute'
     references:
       - https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca5382
   languages: [csharp]

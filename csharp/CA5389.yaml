@@ -18,8 +18,7 @@ rules:
   message: Do not add archive item's path to the target file system path
   languages: [csharp]
   metadata:
-      cwe: "CWE-20: Improper Input Validation"
-      references:
-        - https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca5389
-    patterns:
+    cwe: "CWE-20: Improper Input Validation"
+    references:
+      - https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca5389
   severity: WARNING
